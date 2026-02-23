@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catalogue Table</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+
+        * {
+            box-sizing: border-box;
+            line-height: 1.5;
+}
+
+
+    body{
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        _font-family: "Playfair Display", serif;
+        _font-family: "Cormorant Garamond", serif;
+        font-family: "Cormorant Upright", serif;
+        display: grid;
+        place-items: center;
+        
+        background-image: url(/assets/img/floating\ books.svg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        position: relative;
+        
+        color: rgb(54, 40, 22);
+
+        text-transform: uppercase;
+        text-align: center;
+    }
+
+    body::before{
+        content: "";
+        position: absolute;
+        inset: 0;/* top:0; right:0; bottom:0; left:0 */
+
+         background-color: rgba(0,0,0,0.4); /*light overlay: rgba(255, 255, 255, 0.4); */
+        z-index: 0;
+    }
+
+    td {
+        border: 1px solid rgb(223, 174, 110);
+        color: rgb(224, 204, 166);
+        background-color: rgba(112, 111, 100, 0.8);
+}
+    tfoot tr td{
+        text-align: center;
+        color: rgb(54, 40, 22);
+        font-weight: 1000;
+    }
+
+    
+
+    table{
+        padding: 0.5rem;
+        font-size: clamp(1rem, 2vw, 1.7rem);
+        font-weight: 700;
+        max-width: 100%;
+        table-layout: fixed;
+
+        position: relative;
+        z-index: 1;/* table stays above overlay */
+    }
+
+    th, td{
+        padding: 0.8rem;
+        overflow-wrap: break-word;
+    }
+
+    th{
+        background-color: rgb(223, 174, 110);
+    }
+
+    td::not tfoot{
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+
+@media (max-width: 600px) {
+  table, thead, tbody, th, td, tfoot, tr {
+    display: block;
+  }
+
+  tr {
+    margin-bottom: 1rem;
+    background-color: rgba(112, 111, 100, 0.8);
+    border-radius: 8px;
+    padding: 0.5rem;
+  }
+
+  td {
+    position: relative;
+    padding-left: 0%; /* to make sure there is no empty space on the left where th used to be */
+    text-align: center;
+  }
+
+
+  tfoot tr td{
+    background-color: rgb(223, 174, 110);
+  }
+
+  /* 
+  ANOTHER OPTION WHERE TITLES SHOW UP NEXT TO EACH CONTENT, SMALLER AND ON TOP OF IT
+  @media (max-width: 600px) {
+  td:nth-child(1)::before { content: "Title"; }
+  td:nth-child(2)::before { content: "Author"; }
+  td:nth-child(3)::before { content: "Genre"; }
+  td:nth-child(4)::before { content: "Year"; }
+
+  td::before {
+    display: block;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    color: rgb(223, 174, 110);
+    text-align: center;
+  } */
+
+}
+
+
+</style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr>
+               <th>Title</th>
+               <th>Author</th>
+               <th>Genre</th>
+               <th>Publication Year</th> 
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>A man called Ove</td>
+                <td>Fredrik Backman</td>
+                <td>Novel</td>
+                <td>2012</td>
+            </tr>
+            <tr>
+                <td>The Whisperer</td>
+                <td>Donato Carrisi</td>
+                <td>Thriler</td>
+                <td>2009</td>
+            </tr>
+            <tr>
+                <td>The Schopenhauer Cure</td>
+                <td>Irvin D. Yalom</td>
+                <td>Popular Psychology</td>
+                <td>2005</td>
+            </tr>
+            <tr>
+                <td>The Book Thief</td>
+                <td>Marcus Zusak</td>
+                <td>Historical Fiction</td>
+                <td>2005</td>
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="4">Total Books: 4</td>
+            </tr>
+        </tfoot>
+
+    </table>
+</body>
+</html>
